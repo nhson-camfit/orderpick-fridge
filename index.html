@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O&P 캠핑장 냉장고 비교표</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            padding: 20px;
+        }
+        .header {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            text-align: center;
+        }
+        .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+        .header p { color: #86868b; font-size: 13px; }
+        .header .updated {
+            display: inline-block; margin-top: 8px; padding: 4px 12px;
+            background: #e8e8ed; border-radius: 20px; font-size: 11px; color: #6e6e73;
+        }
+        .brand-tabs {
+            max-width: 1200px; margin: 0 auto 20px;
+            display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+        }
+        .brand-tab {
+            padding: 8px 18px; border-radius: 20px; border: 1.5px solid #d2d2d7;
+            background: #fff; font-size: 13px; font-weight: 600; color: #6e6e73;
+            cursor: pointer; transition: all 0.2s; user-select: none;
+        }
+        .brand-tab:hover { border-color: #0071e3; color: #0071e3; }
+        .brand-tab.active { background: #0071e3; border-color: #0071e3; color: #fff; }
+        .brand-tab .count { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 400; opacity: 0.7; }
+        .brand-info {
+            max-width: 1200px; margin: 0 auto 16px; background: #fff;
+            border-radius: 12px; padding: 14px 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            display: flex; align-items: center; gap: 12px;
+        }
+        .brand-info .bi-label { font-size: 11px; color: #86868b; text-transform: uppercase; letter-spacing: 0.3px; }
+        .brand-info .bi-name { font-size: 18px; font-weight: 700; }
+        .brand-info .bi-tag { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .tag-major { background: #e3f2fd; color: #1565c0; }
+        .tag-mid { background: #fff3e0; color: #e65100; }
+        .tag-budget { background: #f3e5f5; color: #7b1fa2; }
+        .brand-info .bi-note { margin-left: auto; font-size: 12px; color: #86868b; }
+        .grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px;
+        }
+        .card {
+            background: #fff; border-radius: 14px; overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            transition: transform 0.2s, box-shadow 0.2s; position: relative;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .card.pick { border: 2px solid #0071e3; }
+        .card.pick::before {
+            content: '기준 모델'; position: absolute; top: 10px; left: 10px;
+            background: #0071e3; color: #fff; font-size: 10px; font-weight: 600;
+            padding: 3px 8px; border-radius: 16px; z-index: 2;
+        }
+        .card-img {
+            width: 100%; height: 200px; background: #f9f9fb;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .card-img img { max-width: 55%; max-height: 85%; object-fit: contain; }
+        .card-img .no-img { font-size: 40px; color: #d2d2d7; }
+        .card-body { padding: 14px 18px 18px; }
+        .card-brand { font-size: 11px; color: #86868b; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card-model { font-size: 16px; font-weight: 700; margin: 3px 0 10px; }
+        .specs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+        .spec { background: #f5f5f7; border-radius: 6px; padding: 6px 8px; }
+        .spec .spec-label { font-size: 9px; color: #86868b; text-transform: uppercase; }
+        .spec .spec-value { font-size: 13px; font-weight: 600; margin-top: 1px; }
+        .price-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 10px; border-top: 1px solid #f0f0f0;
+        }
+        .price { font-size: 18px; font-weight: 800; }
+        .price .shipping { font-size: 10px; font-weight: 400; color: #34c759; display: block; }
+        .links { display: flex; gap: 5px; }
+        .link-btn {
+            display: inline-block; padding: 5px 10px; border-radius: 6px;
+            font-size: 10px; font-weight: 600; text-decoration: none; transition: opacity 0.2s;
+        }
+        .link-btn:hover { opacity: 0.8; }
+        .link-danawa { background: #e3f2fd; color: #1565c0; }
+        .link-naver { background: #e8f5e9; color: #2e7d32; }
+        .empty-state {
+            max-width: 1200px; margin: 0 auto; text-align: center;
+            padding: 60px 20px; color: #86868b; font-size: 14px;
+        }
+        .note {
+            max-width: 1200px; margin: 24px auto 0; background: #fff;
+            border-radius: 12px; padding: 16px 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .note h3 { font-size: 14px; margin-bottom: 8px; }
+        .note ul { padding-left: 18px; font-size: 12px; color: #6e6e73; line-height: 1.8; }
+        .note ul li strong { color: #1d1d1f; }
+        .discontinued { color: #ff3b30; font-size: 11px; font-weight: 600; }
+        .update-btn {
+            display: inline-block; margin-top: 10px; padding: 8px 20px;
+            background: #0071e3; color: #fff; border: none; border-radius: 20px;
+            font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+        }
+        .update-btn:hover { background: #0062cc; }
+        .update-btn:disabled { background: #86868b; cursor: not-allowed; }
+        .update-btn.loading { animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .price-loading { color: #86868b; font-size: 13px; }
+        .price-updated { animation: flash 0.5s; }
+        @keyframes flash { 0% { background: #e3f2fd; } 100% { background: transparent; } }
+        .gas-notice {
+            max-width: 1200px; margin: 16px auto 0; background: #fff8e1;
+            border-radius: 12px; padding: 14px 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            font-size: 12px; color: #f57f17; display: none;
+        }
+        .gas-notice a { color: #e65100; }
+        .filter-bar {
+            max-width: 1200px; margin: 0 auto 14px;
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+        .filter-label { font-size: 12px; color: #86868b; font-weight: 600; margin-right: 4px; }
+        .filter-btn {
+            padding: 5px 14px; border-radius: 16px; border: 1.5px solid #e0e0e0;
+            background: #fff; font-size: 12px; font-weight: 500; color: #6e6e73;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .filter-btn:hover { border-color: #0071e3; color: #0071e3; }
+        .filter-btn.active { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
+        .result-count {
+            max-width: 1200px; margin: 0 auto 10px;
+            font-size: 12px; color: #86868b;
+        }
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .brand-info { flex-wrap: wrap; }
+            .brand-info .bi-note { margin-left: 0; margin-top: 4px; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>O&P 캠핑장 냉장고 비교표</h1>
+    <p>2도어 (냉동+냉장 분리) / 200L 이하 / 배송비 포함 가격 기준</p>
+    <div class="updated" id="lastUpdated">최종 업데이트: 2026.03.23</div>
+    <button class="update-btn" id="updateBtn" onclick="updateAllPrices()">가격 업데이트</button>
+</div>
+
+<div class="brand-tabs" id="brandTabs"></div>
+<div class="filter-bar" id="filterBar">
+    <span class="filter-label">정렬:</span>
+    <button class="filter-btn active" data-sort="default" onclick="setSort('default')">기본</button>
+    <button class="filter-btn" data-sort="price_asc" onclick="setSort('price_asc')">최저가순</button>
+    <button class="filter-btn" data-sort="price_desc" onclick="setSort('price_desc')">최고가순</button>
+    <button class="filter-btn" data-sort="capacity_desc" onclick="setSort('capacity_desc')">용량 높은순</button>
+    <button class="filter-btn" data-sort="capacity_asc" onclick="setSort('capacity_asc')">용량 낮은순</button>
+</div>
+<div class="brand-info" id="brandInfo" style="display:none;"></div>
+<div class="result-count" id="resultCount"></div>
+<div class="grid" id="cardGrid"></div>
+<div class="empty-state" id="emptyState" style="display:none;"></div>
+
+<div class="gas-notice" id="gasNotice">
+    GAS 배포 URL이 설정되지 않았습니다. 가격 업데이트 기능을 사용하려면
+    Code.gs를 Google Apps Script에 배포한 후 아래 스크립트의 <strong>GAS_URL</strong> 값을 수정해주세요.
+</div>
+
+<div class="note">
+    <h3>캠핑장 대량 구매 시 참고사항</h3>
+    <ul>
+        <li><strong>가격 기준</strong>: 배송비 포함 최저가 (무료배송 or 배송비 합산), 2026.03.23 다나와 기준</li>
+        <li><strong>AS 커버리지</strong>: LG, 삼성, 위니아, 캐리어 = 전국 AS / 하이얼, 미디어, 쿠잉, 마루나, 매직쉐프 = 택배 AS 위주</li>
+        <li><strong>대량 구매</strong>: 20만 x 20대 = 400만 vs 30만 x 20대 = 600만 → <strong>200만원 차이</strong></li>
+        <li><strong>설치 조건</strong>: 우천 대비 타프존 보유 캠핑장만 대상</li>
+        <li><strong>최저가 링크</strong>: 다나와/네이버쇼핑 "브랜드명 모델번호" 검색 → 항상 최신 최저가 자동 매칭</li>
+    </ul>
+</div>
+
+<script>
+const brands = [
+    {
+        id: "lg", name: "LG", tag: "대기업", tagClass: "tag-major",
+        note: "121L / 189L 두 용량대, AS 최강",
+        models: [
+            { model: "B124W14", capacity: "121L", fridge: "94L", freezer: "27L", price: "274,550원", pick: false, pcode: "59831825", img: "https://www.lge.co.kr/kr/images/refrigerators/md10318830/gallery/medium01.jpg" },
+            { model: "B124S14", capacity: "121L", fridge: "94L", freezer: "27L", price: "247,000원", pick: false, pcode: "59085863", img: "https://www.lge.co.kr/kr/images/refrigerators/md10318830/gallery/medium01.jpg" },
+            { model: "B182W13", capacity: "189L", fridge: "143L", freezer: "46L", price: "327,720원", pick: false, pcode: "15686747", img: "https://img.danawa.com/prod_img/500000/747/686/img/15686747_1.jpg" },
+            { model: "B182DS13", capacity: "189L", fridge: "143L", freezer: "46L", price: "354,500원", pick: false, pcode: "15686615", img: "https://img.danawa.com/prod_img/500000/747/686/img/15686747_1.jpg" },
+            { model: "B187WM", capacity: "189L", fridge: "143L", freezer: "46L", price: "355,975원", pick: false, pcode: "6038268", img: "https://img.danawa.com/prod_img/500000/268/038/img/6038268_1.jpg" }
+        ]
+    },
+    {
+        id: "samsung", name: "삼성", tag: "대기업", tagClass: "tag-major",
+        note: "라인업 적음, 가격 대비 가성비 낮은 편",
+        models: [
+            { model: "RT09BG004WW", capacity: "90L", fridge: "70L", freezer: "20L", price: "330,170원", pick: false, pcode: "17401190", img: "https://img.danawa.com/prod_img/500000/190/401/img/17401190_1.jpg" },
+            { model: "RT09DG004WW", capacity: "82L", fridge: "63L", freezer: "19L", price: "269,990원", pick: false, pcode: "76465844", img: "https://img.danawa.com/prod_img/500000/844/465/img/76465844_1.jpg" },
+            { model: "RT16BG013WW", capacity: "152L", fridge: "113L", freezer: "39L", price: "783,750원", pick: false, pcode: "17331431", img: "https://img.danawa.com/prod_img/500000/431/331/img/17331431_1.jpg" },
+            { model: "RT19T3007GS", capacity: "203L", fridge: "150L", freezer: "53L", price: "799,890원", pick: false, pcode: "12759614", img: "https://img.danawa.com/prod_img/500000/614/759/img/12759614_1.jpg" },
+            { model: "RT09K1000WW", capacity: "90L", fridge: "68L", freezer: "22L", price: "343,770원", pick: false, pcode: "4199440", img: "https://img.danawa.com/prod_img/500000/440/199/img/4199440_1.jpg" }
+        ]
+    },
+    {
+        id: "winia", name: "위니아", tag: "대기업", tagClass: "tag-major",
+        note: "87L~182L 다양, 구 대우, 전국 AS",
+        models: [
+            { model: "WRT09DS(A)", capacity: "87L", fridge: "61L", freezer: "26L", price: "216,140원", pick: false, pcode: "17001119", img: "https://img.danawa.com/prod_img/500000/119/001/img/17001119_1.jpg" },
+            { model: "WRT087BW(A)", capacity: "87L", fridge: "61L", freezer: "26L", price: "206,990원", pick: false, pcode: "6253980", img: "https://img.danawa.com/prod_img/500000/980/253/img/6253980_1.jpg" },
+            { model: "WWRB091HEMCSO(A)", capacity: "87L", fridge: "63L", freezer: "24L", price: "196,070원", pick: false, pcode: "27805361", img: "https://img.danawa.com/prod_img/500000/361/805/img/27805361_1.jpg" },
+            { model: "EWRB155EEMWWO(A)", capacity: "155L", fridge: "115L", freezer: "40L", price: "260,958원", pick: false, pcode: "15489734", img: "https://img.danawa.com/prod_img/500000/734/489/img/15489734_1.jpg" },
+            { model: "EWRB181EEMWWO(A)", capacity: "182L", fridge: "136L", freezer: "46L", price: "569,820원", pick: false, pcode: "14492357", img: "https://img.danawa.com/prod_img/500000/357/492/img/14492357_1.jpg" }
+        ]
+    },
+    {
+        id: "carrier", name: "캐리어", tag: "중견", tagClass: "tag-mid",
+        note: "라인업 가장 풍부 (122~200L), 전국 AS",
+        models: [
+            { model: "KRFT-122ABPWW", capacity: "122L", fridge: "88L", freezer: "34L", price: "214,580원", pick: false, pcode: "68579498", img: "https://img.danawa.com/prod_img/500000/498/579/img/68579498_1.jpg" },
+            { model: "KRDT138SEM1", capacity: "138L", fridge: "98L", freezer: "40L", price: "246,490원", pick: false, pcode: "18850961", img: "https://img.danawa.com/prod_img/500000/961/850/img/18850961_1.jpg" },
+            { model: "KRDT168WEM2", capacity: "168L", fridge: "128L", freezer: "40L", price: "275,090원", pick: false, pcode: "30208070", img: "https://img.danawa.com/prod_img/500000/070/208/img/30208070_1.jpg" },
+            { model: "KRDT182WEH1", capacity: "182L", fridge: "135L", freezer: "47L", price: "244,890원", pick: false, pcode: "16032545", img: "https://img.danawa.com/prod_img/500000/545/032/img/16032545_1.jpg" },
+            { model: "KRFT-200ATMWW", capacity: "200L", fridge: "142L", freezer: "58L", price: "299,000원", pick: false, pcode: "20264657", img: "https://img.danawa.com/prod_img/500000/657/264/img/20264657_1.jpg" }
+        ]
+    },
+    {
+        id: "midea", name: "미디어 (Midea)", tag: "가성비", tagClass: "tag-budget",
+        note: "87L / 157L 두 용량대, 가격 최저 수준",
+        models: [
+            { model: "MR-87LW1", capacity: "87L", fridge: "61L", freezer: "26L", price: "233,020원", pick: false, pcode: "2905819", img: "https://img.danawa.com/prod_img/500000/819/905/img/2905819_1.jpg" },
+            { model: "MR-157LW", capacity: "157L", fridge: "111L", freezer: "45L", price: "판매처 확인 필요", pick: false, pcode: "7837579", img: "https://img.danawa.com/prod_img/500000/579/837/img/7837579_1.jpg" }
+        ]
+    },
+    {
+        id: "haier", name: "하이얼 (Haier)", tag: "가성비", tagClass: "tag-budget",
+        note: "85L / 155L 두 용량대, 레트로 디자인",
+        models: [
+            { model: "HRT88MDB", capacity: "85L", fridge: "60L", freezer: "25L", price: "178,740원", pick: false, pcode: "6439006", img: "https://img.danawa.com/prod_img/500000/006/439/img/6439006_1.jpg" },
+            { model: "HRT88MDW", capacity: "85L", fridge: "60L", freezer: "25L", price: "178,630원", pick: false, pcode: "6293513", img: "https://img.danawa.com/prod_img/500000/513/293/img/6293513_1.jpg" },
+            { model: "HRT165MDW", capacity: "155L", fridge: "115L", freezer: "40L", price: "품절", pick: false, pcode: "6784072", img: "https://img.danawa.com/prod_img/500000/072/784/img/6784072_1.jpg" },
+            { model: "HRT166HDM", capacity: "155L", fridge: "115L", freezer: "40L", price: "230,510원", pick: false, pcode: "94934603", img: "https://img.danawa.com/prod_img/500000/763/700/img/15700763_1.jpg" }
+        ]
+    },
+    {
+        id: "cooing", name: "쿠잉 (Cooing)", tag: "가성비", tagClass: "tag-budget",
+        note: "80~120L 구간 다양, 슬림/레트로 특화",
+        models: [
+            { model: "REF-D85R", capacity: "83L", fridge: "58L", freezer: "25L", price: "299,730원", pick: false, pcode: "6185458", img: "https://img.danawa.com/prod_img/500000/458/185/img/6185458_1.jpg" },
+            { model: "REF-087CNW", capacity: "~80L", fridge: "-", freezer: "-", price: "232,300원", pick: false, pcode: "5500993", img: "https://img.danawa.com/prod_img/500000/993/500/img/5500993_1.jpg" },
+            { model: "REF-S92R", capacity: "~92L", fridge: "-", freezer: "-", price: "231,830원", pick: false, pcode: "6083051", img: "https://img.danawa.com/prod_img/500000/051/083/img/6083051_1.jpg" },
+            { model: "REF-D121M", capacity: "115L", fridge: "89L", freezer: "26L", price: "329,000원", pick: false, pcode: "28642292", img: "https://img.danawa.com/prod_img/500000/292/642/img/28642292_1.jpg" },
+            { model: "REF-C120S", capacity: "117L", fridge: "87L", freezer: "30L", price: "229,000원", pick: false, pcode: "12646619", img: "https://img.danawa.com/prod_img/500000/619/646/img/12646619_1.jpg" }
+        ]
+    },
+    {
+        id: "maruna", name: "마루나", tag: "가성비", tagClass: "tag-budget",
+        note: "최저가 포지션, AS 약함",
+        models: [
+            { model: "BCD-95HB", capacity: "85L", fridge: "60L", freezer: "25L", price: "165,410원", pick: false, pcode: "12556445", img: "https://img.danawa.com/prod_img/500000/445/556/img/12556445_1.jpg" },
+            { model: "BCD-95HS", capacity: "85L", fridge: "60L", freezer: "25L", price: "172,510원", pick: false, pcode: "9539397", img: "https://img.danawa.com/prod_img/500000/397/539/img/9539397_1.jpg" },
+            { model: "BCD-138H", capacity: "130L", fridge: "97L", freezer: "33L", price: "219,440원", pick: false, pcode: "9262950", img: "https://img.danawa.com/prod_img/500000/950/262/img/9262950_1.jpg" },
+            { model: "BCD-138HS", capacity: "130L", fridge: "97L", freezer: "33L", price: "209,000원", pick: false, pcode: "9574029", img: "https://img.danawa.com/prod_img/500000/029/574/img/9574029_1.jpg" }
+        ]
+    },
+    {
+        id: "magicchef", name: "매직쉐프", tag: "중견", tagClass: "tag-mid",
+        note: "153L / 180L, 가격 높음 (38~42만)",
+        models: [
+            { model: "MRTM-H1510W", capacity: "153L", fridge: "113L", freezer: "40L", price: "380,000원", pick: false, pcode: "20483213", img: "https://img.danawa.com/prod_img/500000/213/483/img/20483213_1.jpg" },
+            { model: "MRTM-H1510S", capacity: "153L", fridge: "113L", freezer: "40L", price: "390,000원", pick: false, pcode: "33483713", img: "https://img.danawa.com/prod_img/500000/713/483/img/33483713_1.jpg" },
+            { model: "MRTM-H1820W", capacity: "180L", fridge: "135L", freezer: "45L", price: "410,000원", pick: false, pcode: "20526395", img: "https://img.danawa.com/prod_img/500000/395/526/img/20526395_1.jpg" },
+            { model: "MRTM-H1820S", capacity: "180L", fridge: "135L", freezer: "45L", price: "410,000원", pick: false, pcode: "20526395", img: "https://img.danawa.com/prod_img/500000/395/526/img/20526395_1.jpg" },
+            { model: "MRTM-H1820B", capacity: "180L", fridge: "135L", freezer: "45L", price: "410,000원", pick: false, pcode: "20526395", img: "https://img.danawa.com/prod_img/500000/395/526/img/20526395_1.jpg" }
+        ]
+    }
+];
+
+// ★★★ GAS 배포 URL을 여기에 입력하세요 ★★★
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyHOBTCa9DnDz_xeovZhkors_DiEzMJoey4rcAMrY3TpITGZQ3ywTgRMm_R8FF2qsVAEA/exec";
+// 예: "https://script.google.com/macros/s/AKfycbx.../exec"
+
+let activeBrand = "all";
+let currentSort = "default";
+
+function getSearchKeyword(brandName, model) {
+    const cleanBrand = brandName.replace(/\s*\(.*?\)\s*/g, '').trim();
+    const cleanModel = model.replace(/\(.*?\)/g, '').trim();
+    return cleanBrand + " " + cleanModel;
+}
+
+function parsePrice(priceStr) {
+    const num = parseInt(priceStr.replace(/[^0-9]/g, ''));
+    return isNaN(num) ? 999999999 : num;
+}
+
+function parseCapacity(capStr) {
+    const num = parseInt(capStr.replace(/[^0-9]/g, ''));
+    return isNaN(num) ? 0 : num;
+}
+
+function setSort(sort) {
+    currentSort = sort;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.filter-btn[data-sort="${sort}"]`).classList.add('active');
+    render();
+}
+
+function getModels() {
+    let models = [];
+    if (activeBrand === "all") {
+        brands.forEach(b => {
+            b.models.forEach(m => {
+                models.push({ ...m, brandName: b.name, brandId: b.id, tagClass: b.tagClass, tag: b.tag });
+            });
+        });
+    } else {
+        const brand = brands.find(b => b.id === activeBrand);
+        brand.models.forEach(m => {
+            models.push({ ...m, brandName: brand.name, brandId: brand.id, tagClass: brand.tagClass, tag: brand.tag });
+        });
+    }
+
+    // 정렬
+    if (currentSort === "price_asc") {
+        models.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+    } else if (currentSort === "price_desc") {
+        models.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+    } else if (currentSort === "capacity_desc") {
+        models.sort((a, b) => parseCapacity(b.capacity) - parseCapacity(a.capacity));
+    } else if (currentSort === "capacity_asc") {
+        models.sort((a, b) => parseCapacity(a.capacity) - parseCapacity(b.capacity));
+    }
+
+    return models;
+}
+
+function render() {
+    // Tabs
+    const tabsEl = document.getElementById('brandTabs');
+    tabsEl.innerHTML = '';
+
+    // 전체 탭
+    const totalCount = brands.reduce((sum, b) => sum + b.models.length, 0);
+    const allTab = document.createElement('div');
+    allTab.className = `brand-tab${activeBrand === 'all' ? ' active' : ''}`;
+    allTab.innerHTML = `전체<span class="count">${totalCount}</span>`;
+    allTab.onclick = () => { activeBrand = 'all'; render(); };
+    tabsEl.appendChild(allTab);
+
+    brands.forEach(b => {
+        const tab = document.createElement('div');
+        tab.className = `brand-tab${b.id === activeBrand ? ' active' : ''}`;
+        tab.innerHTML = `${b.name}<span class="count">${b.models.length}</span>`;
+        tab.onclick = () => { activeBrand = b.id; render(); };
+        tabsEl.appendChild(tab);
+    });
+
+    // Brand Info
+    const infoEl = document.getElementById('brandInfo');
+    if (activeBrand === 'all') {
+        infoEl.style.display = 'flex';
+        infoEl.innerHTML = `
+            <div>
+                <div class="bi-label">전체</div>
+                <div class="bi-name">전 브랜드 비교</div>
+            </div>
+            <span class="bi-tag tag-major">${brands.length}개 브랜드</span>
+            <div class="bi-note">모든 브랜드의 소형 2도어 냉장고를 한눈에 비교</div>
+        `;
+    } else {
+        const brand = brands.find(b => b.id === activeBrand);
+        infoEl.style.display = 'flex';
+        infoEl.innerHTML = `
+            <div>
+                <div class="bi-label">브랜드</div>
+                <div class="bi-name">${brand.name}</div>
+            </div>
+            <span class="bi-tag ${brand.tagClass}">${brand.tag}</span>
+            <div class="bi-note">${brand.note}</div>
+        `;
+    }
+
+    // Models
+    const models = getModels();
+
+    const gridEl = document.getElementById('cardGrid');
+    const emptyEl = document.getElementById('emptyState');
+    const countEl = document.getElementById('resultCount');
+    gridEl.innerHTML = '';
+
+    if (models.length === 0) {
+        gridEl.style.display = 'none';
+        emptyEl.style.display = 'block';
+        emptyEl.textContent = '해당 브랜드에 200L 이하 2도어 모델이 없습니다.';
+        countEl.textContent = '';
+        return;
+    }
+
+    gridEl.style.display = 'grid';
+    emptyEl.style.display = 'none';
+    const sortLabel = { default: "기본", price_asc: "최저가순", price_desc: "최고가순", capacity_desc: "용량 높은순", capacity_asc: "용량 낮은순" };
+    countEl.textContent = `${models.length}개 모델 · ${sortLabel[currentSort]}`;
+
+    models.forEach(m => {
+        const keyword = getSearchKeyword(m.brandName, m.model);
+        const danawaUrl = m.pcode
+            ? `https://prod.danawa.com/info/?pcode=${m.pcode}`
+            : `https://search.danawa.com/dsearch.php?query=${encodeURIComponent(keyword)}`;
+        const naverUrl = `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(keyword)}&sort=price_asc`;
+
+        const card = document.createElement('div');
+        card.className = `card${m.pick ? ' pick' : ''}`;
+
+        const imgHtml = m.img
+            ? `<img src="${m.img}" alt="${m.brandName} ${m.model}" onerror="this.parentElement.innerHTML='<div class=no-img>&#x1f9ca;</div>'">`
+            : `<div class="no-img">&#x1f9ca;</div>`;
+
+        const isUnavailable = m.price === "품절" || m.price === "판매처 확인 필요" || m.price === "판매중단" || m.price === "조회실패";
+        const priceClass = isUnavailable ? 'discontinued' : '';
+
+        card.innerHTML = `
+            <div class="card-img">${imgHtml}</div>
+            <div class="card-body">
+                <div class="card-brand">${m.brandName}</div>
+                <div class="card-model">${m.model}</div>
+                <div class="specs">
+                    <div class="spec">
+                        <div class="spec-label">총 용량</div>
+                        <div class="spec-value">${m.capacity}</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">냉장</div>
+                        <div class="spec-value">${m.fridge}</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">냉동</div>
+                        <div class="spec-value">${m.freezer}</div>
+                    </div>
+                </div>
+                <div class="price-row">
+                    <div class="price ${priceClass}">
+                        ${m.price}
+                        ${!isUnavailable ? '<span class="shipping">배송비 포함</span>' : ''}
+                    </div>
+                    <div class="links">
+                        <a href="${danawaUrl}" target="_blank" class="link-btn link-danawa">다나와 최저가</a>
+                        <a href="${naverUrl}" target="_blank" class="link-btn link-naver">네이버 최저가</a>
+                    </div>
+                </div>
+            </div>
+        `;
+        gridEl.appendChild(card);
+    });
+}
+
+render();
+
+// 가격 업데이트 기능
+async function updateAllPrices() {
+    if (!GAS_URL) {
+        document.getElementById('gasNotice').style.display = 'block';
+        return;
+    }
+
+    const btn = document.getElementById('updateBtn');
+    btn.disabled = true;
+    btn.textContent = '가격 조회 중...';
+    btn.classList.add('loading');
+
+    // 모든 브랜드의 pcode 수집
+    const pcodeMap = {};
+    brands.forEach(b => {
+        b.models.forEach(m => {
+            if (m.pcode) pcodeMap[m.pcode] = { brand: b.id, model: m.model };
+        });
+    });
+
+    const pcodes = Object.keys(pcodeMap);
+
+    // 10개씩 나눠서 호출 (GAS 타임아웃 방지)
+    const chunkSize = 10;
+    let updated = 0;
+
+    for (let i = 0; i < pcodes.length; i += chunkSize) {
+        const chunk = pcodes.slice(i, i + chunkSize);
+        btn.textContent = `가격 조회 중... (${i}/${pcodes.length})`;
+
+        try {
+            const url = GAS_URL + "?pcodes=" + chunk.join(",");
+            const res = await fetch(url);
+            const data = await res.json();
+
+            // 가격 반영
+            for (const [pcode, info] of Object.entries(data)) {
+                if (info.price && info.price > 0) {
+                    brands.forEach(b => {
+                        b.models.forEach(m => {
+                            if (m.pcode === pcode) {
+                                m.price = info.formatted;
+                                updated++;
+                            }
+                        });
+                    });
+                } else if (info.formatted) {
+                    brands.forEach(b => {
+                        b.models.forEach(m => {
+                            if (m.pcode === pcode) {
+                                m.price = info.formatted;
+                            }
+                        });
+                    });
+                }
+            }
+        } catch (err) {
+            console.error("가격 조회 실패:", err);
+        }
+    }
+
+    // 화면 갱신
+    render();
+
+    // 업데이트 시간 표시
+    const now = new Date();
+    const timeStr = now.getFullYear() + "." +
+        String(now.getMonth() + 1).padStart(2, "0") + "." +
+        String(now.getDate()).padStart(2, "0") + " " +
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+    document.getElementById('lastUpdated').textContent = `최종 업데이트: ${timeStr} (${updated}개 반영)`;
+
+    btn.disabled = false;
+    btn.textContent = '가격 업데이트';
+    btn.classList.remove('loading');
+}
+</script>
+
+</body>
+</html>
